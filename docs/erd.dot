@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.25, ranksep=0.65, splines=polyline];
+node [shape=plain,fontname="DejaVu Sans",fontsize=10];
+edge [color="#64748b",fontname="DejaVu Sans",fontsize=9,arrowsize=.6];
+branches [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>branches</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK branch_id</TD></TR><TR><TD ALIGN="LEFT"> name</TD></TR><TR><TD ALIGN="LEFT"> city</TD></TR></TABLE>>];
+employees [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>employees</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK employee_id</TD></TR><TR><TD ALIGN="LEFT">FK branch_id</TD></TR><TR><TD ALIGN="LEFT"> full_name</TD></TR><TR><TD ALIGN="LEFT"> role</TD></TR></TABLE>>];
+branches -> employees [label="1 : N"];
+subscribers [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>subscribers</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK subscriber_id</TD></TR><TR><TD ALIGN="LEFT">FK branch_id</TD></TR><TR><TD ALIGN="LEFT"> full_name</TD></TR><TR><TD ALIGN="LEFT"> city</TD></TR><TR><TD ALIGN="LEFT"> registered_at</TD></TR><TR><TD ALIGN="LEFT"> status</TD></TR></TABLE>>];
+branches -> subscribers [label="1 : N"];
+sim_cards [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>sim_cards</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK sim_id</TD></TR><TR><TD ALIGN="LEFT">FK subscriber_id</TD></TR><TR><TD ALIGN="LEFT"> phone</TD></TR><TR><TD ALIGN="LEFT"> iccid</TD></TR><TR><TD ALIGN="LEFT"> status</TD></TR></TABLE>>];
+subscribers -> sim_cards [label="1 : N"];
+tariffs [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>tariffs</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK tariff_id</TD></TR><TR><TD ALIGN="LEFT"> name</TD></TR><TR><TD ALIGN="LEFT"> monthly_fee</TD></TR><TR><TD ALIGN="LEFT"> minutes_limit</TD></TR><TR><TD ALIGN="LEFT"> gb_limit</TD></TR><TR><TD ALIGN="LEFT"> sms_limit</TD></TR></TABLE>>];
+subscriptions [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>subscriptions</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK subscription_id</TD></TR><TR><TD ALIGN="LEFT">FK sim_id</TD></TR><TR><TD ALIGN="LEFT">FK tariff_id</TD></TR><TR><TD ALIGN="LEFT"> started_at</TD></TR><TR><TD ALIGN="LEFT"> remaining_minutes</TD></TR><TR><TD ALIGN="LEFT"> remaining_mb</TD></TR><TR><TD ALIGN="LEFT"> remaining_sms</TD></TR></TABLE>>];
+sim_cards -> subscriptions [label="1 : 0..1"];
+tariffs -> subscriptions [label="1 : N"];
+tariff_history [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>tariff_history</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK history_id</TD></TR><TR><TD ALIGN="LEFT">FK subscription_id</TD></TR><TR><TD ALIGN="LEFT">FK old_tariff_id</TD></TR><TR><TD ALIGN="LEFT">FK new_tariff_id</TD></TR><TR><TD ALIGN="LEFT"> changed_at</TD></TR></TABLE>>];
+subscriptions -> tariff_history [label="1 : N"];
+tariffs -> tariff_history [label="1 : N"];
+tariffs -> tariff_history [label="1 : N"];
+calls [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>calls</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK call_id</TD></TR><TR><TD ALIGN="LEFT">FK subscription_id</TD></TR><TR><TD ALIGN="LEFT"> called_at</TD></TR><TR><TD ALIGN="LEFT"> minutes</TD></TR></TABLE>>];
+subscriptions -> calls [label="1 : N"];
+sms_usage [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>sms_usage</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK sms_id</TD></TR><TR><TD ALIGN="LEFT">FK subscription_id</TD></TR><TR><TD ALIGN="LEFT"> used_at</TD></TR><TR><TD ALIGN="LEFT"> quantity</TD></TR></TABLE>>];
+subscriptions -> sms_usage [label="1 : N"];
+internet_usage [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>internet_usage</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK usage_id</TD></TR><TR><TD ALIGN="LEFT">FK subscription_id</TD></TR><TR><TD ALIGN="LEFT"> used_at</TD></TR><TR><TD ALIGN="LEFT"> mb</TD></TR></TABLE>>];
+subscriptions -> internet_usage [label="1 : N"];
+service_packages [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>service_packages</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK package_id</TD></TR><TR><TD ALIGN="LEFT"> name</TD></TR><TR><TD ALIGN="LEFT"> price</TD></TR><TR><TD ALIGN="LEFT"> extra_mb</TD></TR></TABLE>>];
+subscriber_packages [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>subscriber_packages</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK subscriber_package_id</TD></TR><TR><TD ALIGN="LEFT">FK subscription_id</TD></TR><TR><TD ALIGN="LEFT">FK package_id</TD></TR><TR><TD ALIGN="LEFT"> purchased_at</TD></TR></TABLE>>];
+subscriptions -> subscriber_packages [label="1 : N"];
+service_packages -> subscriber_packages [label="1 : N"];
+invoices [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>invoices</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK invoice_id</TD></TR><TR><TD ALIGN="LEFT">FK subscription_id</TD></TR><TR><TD ALIGN="LEFT"> billing_month</TD></TR><TR><TD ALIGN="LEFT"> amount</TD></TR></TABLE>>];
+subscriptions -> invoices [label="1 : N"];
+payments [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>payments</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK payment_id</TD></TR><TR><TD ALIGN="LEFT">FK invoice_id</TD></TR><TR><TD ALIGN="LEFT"> paid_at</TD></TR><TR><TD ALIGN="LEFT"> amount</TD></TR><TR><TD ALIGN="LEFT"> method</TD></TR></TABLE>>];
+invoices -> payments [label="1 : N"];
+complaints [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#CBD5E1"><TR><TD BGCOLOR="#17365D"><FONT COLOR="white"><B>complaints</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK complaint_id</TD></TR><TR><TD ALIGN="LEFT">FK subscriber_id</TD></TR><TR><TD ALIGN="LEFT">FK employee_id</TD></TR><TR><TD ALIGN="LEFT"> created_at</TD></TR><TR><TD ALIGN="LEFT"> subject</TD></TR><TR><TD ALIGN="LEFT"> status</TD></TR></TABLE>>];
+subscribers -> complaints [label="1 : N"];
+employees -> complaints [label="1 : N"];
+}
